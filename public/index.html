@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="page-header">
+      <div>
+        <p class="eyebrow">CRUD Application</p>
+        <h1>Student Management System</h1>
+      </div>
+      <div class="stat-box">
+        <span id="studentCount">0</span>
+        <small>Students</small>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <section class="form-panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">Add Student</h2>
+        <p class="panel-subtitle">Enter complete student details and save them to the database.</p>
+
+        <form id="studentForm" novalidate>
+          <input type="hidden" id="studentId">
+
+          <div class="form-group">
+            <label for="name">Student Name</label>
+            <input type="text" id="name" placeholder="Example: Ananya Sharma" required>
+          </div>
+
+          <div class="form-group">
+            <label for="registrationNumber">Registration Number</label>
+            <input type="text" id="registrationNumber" placeholder="Example: REG2026001" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Example: student@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="course">Course</label>
+            <input type="text" id="course" placeholder="Example: BCA" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Example: 9876543210" required>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" id="submitButton">Add Student</button>
+            <button type="button" id="cancelButton" class="secondary-button hidden">Cancel</button>
+          </div>
+        </form>
+
+        <p id="message" class="message" role="status"></p>
+      </section>
+
+      <section class="table-panel" aria-labelledby="tableTitle">
+        <div class="table-header">
+          <div>
+            <h2 id="tableTitle">Saved Students</h2>
+            <p class="panel-subtitle">Records are loaded from SQLite when the page opens.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Reg. No.</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Phone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <tr>
+                <td colspan="6" class="empty-row">Loading students...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
